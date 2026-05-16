@@ -1,0 +1,49 @@
+<!-- Video Player -->
+<h2>Preview Uploaded Video</h2>
+<video id="videoPlayer" width="480" height="320" controls>
+  <source src="c:\Users\raiya\Videos\logoanimated1.mp4" type="video/mp4">
+  <source src="videos/admission_intro.webm" type="video/webm">
+  <source src="videos/admission_intro.ogg" type="video/ogg">
+  Your browser does not support the video tag.
+</video>
+
+<!-- Custom Controls -->
+<div style="margin-top:10px;">
+  
+  <br><br>
+ 
+</div>
+
+<script>
+  const video = document.getElementById('videoPlayer');
+  const timeline = document.getElementById('timeline');
+
+  function playVideo() {
+    video.play();
+  }
+
+  function pauseVideo() {
+    video.pause();
+  }
+
+  function toggleMute() {
+    video.muted = !video.muted;
+  }
+
+
+  ;
+
+  // Seek video when timeline is changed
+  timeline.addEventListener('input', () => {
+    const time = (timeline.value / 100) * video.duration;
+    video.currentTime = time;
+  });
+</script>
+
+<!-- Audio Player -->
+<h2>Simple Audio Player</h2>
+<audio controls>
+  <source src="c:\Users\raiya\Music\RAIYAN MUSIC\NO CAP.mp3" type="audio/mpeg">
+
+  
+</audio>
